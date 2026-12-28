@@ -76,3 +76,21 @@ function renderWeather(data) {
     }
 }
 
+async function loadWeather(latitude, longitude) {
+    const status = document.getElementById('status');
+    const forecast = document.getElementById('forecast');
+
+    forecast.replaceChildren();
+    status.textContent = 'Загрузка прогноза...';
+    status.classList.remove('error');
+
+    try {
+        const data = await getWeather(latitude, longitude);
+
+        renderWeather(data);
+        status.textContent = '';
+    } catch (error) {
+        status.textContent = 'Не удалось загрузить прогноз погоды';
+        status.classList.add('error');
+    }
+}

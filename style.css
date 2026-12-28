@@ -142,3 +142,16 @@ button:hover {
     font-size: 48px;
     margin: 10px 0;
 }
+
+#status {
+    text-align: center;
+    padding: 15px;
+}
+
+#status:empty {
+    display: none;
+}
+
+#status.error {
+    color: #c0392b;
+}
