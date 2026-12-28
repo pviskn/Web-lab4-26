@@ -25,7 +25,7 @@ async function getWeather(latitude, longitude) {
     const response = await fetch(url);
 
     if (!response.ok) {
-        throw new Error('не удалось получить прогноз погоды');
+        throw new Error('Не удалось получить прогноз погоды');
     }
 
     const data = await response.json();
@@ -116,7 +116,35 @@ async function loadWeather(latitude, longitude) {
     }
 }
 
-let currentLocation = null;
+let cities = [];
+let selectedCity = null;
+
+function addCity(city) {
+    cities.push(city);
+
+    const citySelect = document.getElementById('city-select');
+    const option = document.createElement('option');
+
+    if (cities.length === 1) {
+        citySelect.replaceChildren();
+    }
+
+    option.value = city.name;
+    option.textContent = city.name;
+
+    citySelect.append(option);
+
+    showCity(city);
+}
+
+function showCity(city) {
+    selectedCity = city;
+
+    document.getElementById('city-select').value = city.name;
+    document.getElementById('location-name').textContent = city.name;
+
+    loadWeather(city.latitude, city.longitude);
+}
 
 function getLocation() {
     const status = document.getElementById('status');
@@ -130,26 +158,15 @@ function getLocation() {
 
     navigator.geolocation.getCurrentPosition(
         function (position) {
-            currentLocation = {
+            const currentLocation = {
                 name: 'Текущее местоположение',
                 latitude: position.coords.latitude,
                 longitude: position.coords.longitude
             };
 
-            document.getElementById('location-name').textContent =
-                currentLocation.name;
-
-            const citySelect = document.getElementById('city-select');
-            const option = document.createElement('option');
-
-            option.value = currentLocation.name;
-            option.textContent = currentLocation.name;
-
-            citySelect.replaceChildren(option);
-
             document.getElementById('city-form').hidden = false;
 
-            loadWeather(currentLocation.latitude, currentLocation.longitude);
+            addCity(currentLocation);
         },
         showLocationError,
         { timeout: 10000 }
@@ -193,8 +210,15 @@ cityForm.addEventListener('submit', function (event) {
         return;
     }
 
+    if (cities.some(item => item.name === city.name)) {
+        cityError.textContent = 'Этот город уже добавлен';
+        return;
+    }
+
     cityError.textContent = '';
-    cityInput.value = city.name;
+    cityInput.value = '';
+
+    addCity(city);
 });
 
 cityInput.addEventListener('input', function () {
