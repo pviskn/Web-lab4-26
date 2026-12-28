@@ -1,3 +1,24 @@
+const availableCities = [
+    { name: 'Санкт-Петербург', latitude: 59.9343, longitude: 30.3351 },
+    { name: 'Москва', latitude: 55.7558, longitude: 37.6173 },
+    { name: 'Казань', latitude: 55.7961, longitude: 49.1064 },
+    { name: 'Екатеринбург', latitude: 56.8389, longitude: 60.6057 },
+    { name: 'Новосибирск', latitude: 55.0084, longitude: 82.9357 },
+    { name: 'Краснодар', latitude: 45.0355, longitude: 38.9753 },
+    { name: 'Нижний Новгород', latitude: 56.2965, longitude: 43.9361 },
+    { name: 'Сочи', latitude: 43.5855, longitude: 39.7231 },
+    { name: 'Калининград', latitude: 54.7104, longitude: 20.4522 },
+    { name: 'Владивосток', latitude: 43.1155, longitude: 131.8855 },
+    { name: 'Самара', latitude: 53.1959, longitude: 50.1002 },
+    { name: 'Омск', latitude: 54.9885, longitude: 73.3242 },
+    { name: 'Пермь', latitude: 58.0105, longitude: 56.2502 },
+    { name: 'Уфа', latitude: 54.7388, longitude: 55.9721 },
+    { name: 'Красноярск', latitude: 56.0153, longitude: 92.8932 },
+    { name: 'Чебоксары', latitude: 56.1439, longitude: 47.2489 },
+    { name: 'Северодвинск', latitude: 64.5635, longitude: 39.8202 },
+    { name: 'Токио', latitude: 35.6762, longitude: 139.6503 }
+];
+
 async function getWeather(latitude, longitude) {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=3`;
 
@@ -143,4 +164,16 @@ function showLocationError() {
     document.getElementById('city-form').hidden = false;
 }
 
+function fillCityList() {
+    const cityList = document.getElementById('city-list');
+
+    for (const city of availableCities) {
+        const option = document.createElement('option');
+        option.value = city.name;
+
+        cityList.append(option);
+    }
+}
+
+fillCityList();
 getLocation();
