@@ -94,3 +94,49 @@ async function loadWeather(latitude, longitude) {
         status.classList.add('error');
     }
 }
+
+let currentLocation = null;
+
+function getLocation() {
+    const status = document.getElementById('status');
+
+    if (!navigator.geolocation) {
+        showLocationError();
+        return;
+    }
+
+    status.textContent = 'Определяем местоположение...';
+
+    navigator.geolocation.getCurrentPosition(
+        function (position) {
+            currentLocation = {
+                name: 'Текущее местоположение',
+                latitude: position.coords.latitude,
+                longitude: position.coords.longitude
+            };
+
+            document.getElementById('location-name').textContent =
+                currentLocation.name;
+
+            const citySelect = document.getElementById('city-select');
+            const option = document.createElement('option');
+
+            option.value = currentLocation.name;
+            option.textContent = currentLocation.name;
+
+            citySelect.replaceChildren(option);
+
+            loadWeather(currentLocation.latitude, currentLocation.longitude);
+        },
+        showLocationError,
+        { timeout: 10000 }
+    );
+}
+
+function showLocationError() {
+    const status = document.getElementById('status');
+    status.textContent = 'Не удалось определить местоположение';
+    status.classList.add('error');
+}
+
+getLocation();
