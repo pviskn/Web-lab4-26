@@ -155,3 +155,7 @@ button:hover {
 #status.error {
     color: #c0392b;
 }
+
+#city-form[hidden] {
+    display: none;
+}

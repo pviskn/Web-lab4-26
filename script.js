@@ -126,6 +126,8 @@ function getLocation() {
 
             citySelect.replaceChildren(option);
 
+            document.getElementById('city-form').hidden = false;
+
             loadWeather(currentLocation.latitude, currentLocation.longitude);
         },
         showLocationError,
@@ -135,8 +137,10 @@ function getLocation() {
 
 function showLocationError() {
     const status = document.getElementById('status');
-    status.textContent = 'Не удалось определить местоположение';
+    status.textContent = 'Геолокация недоступна. Добавьте город вручную.';
     status.classList.add('error');
+
+    document.getElementById('city-form').hidden = false;
 }
 
 getLocation();
