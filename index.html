@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прогноз погоды</title>
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Прогноз погоды</h1>
+            <button id="refresh-btn">Обновить</button>
+        </header>
+
+        <section class="cities">
+            <label for="city-select">Выберите город</label>
+            <select id="city-select">
+                <option value="">Город не выбран</option>
+            </select>
+
+            <form id="city-form">
+                <label for="city-input">Добавить город</label>
+                <input type="text"
+                       id="city-input"
+                       list="city-list"
+                       placeholder="Название города"
+                       required>
+
+                <datalist id="city-list"></datalist>
+
+                <button type="submit">Добавить</button>
+                <p id="city-error"></p>
+            </form>
+        </section>
+
+        <section class="weather">
+            <h2 id="location-name">Прогноз на 3 дня</h2>
+            <p id="status"></p>
+            <div id="forecast"></div>
+        </section>
+    </main>
+</body>
+</html>
