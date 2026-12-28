@@ -175,5 +175,31 @@ function fillCityList() {
     }
 }
 
+const cityForm = document.getElementById('city-form');
+const cityInput = document.getElementById('city-input');
+const cityError = document.getElementById('city-error');
+
+cityForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    const cityName = cityInput.value.trim().toLowerCase();
+
+    const city = availableCities.find(function (item) {
+        return item.name.toLowerCase() === cityName;
+    });
+
+    if (!city) {
+        cityError.textContent = 'Город не найден. Выберите город из списка.';
+        return;
+    }
+
+    cityError.textContent = '';
+    cityInput.value = city.name;
+});
+
+cityInput.addEventListener('input', function () {
+    cityError.textContent = '';
+});
+
 fillCityList();
 getLocation();

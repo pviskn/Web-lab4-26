@@ -159,3 +159,16 @@ button:hover {
 #city-form[hidden] {
     display: none;
 }
+
+#city-form {
+    flex-wrap: wrap;
+}
+
+#city-error {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+#city-error:empty {
+    display: none;
+}
