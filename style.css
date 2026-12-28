@@ -1,4 +1,3 @@
-
 :root {
     --background: #eaf3fa;
     --text-color: #28465c;
@@ -99,4 +98,42 @@ button:hover {
 #city-error {
     color: #c0392b;
     font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    #city-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #city-form input {
+        width: 100%;
+    }
+
+    #forecast {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-card {
+        padding: 15px;
+    }
 }
