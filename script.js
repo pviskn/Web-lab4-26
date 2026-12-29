@@ -22,7 +22,7 @@ const availableCities = [
 async function getWeather(latitude, longitude) {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=3`;
 
-    const response = await fetch(url);
+    const response = await fetch(url, { cache: 'no-store' });
 
     if (!response.ok) {
         throw new Error('не удалось получить прогноз погоды');
@@ -147,6 +147,7 @@ function addCity(city) {
 function showCity(city) {
     selectedCity = city;
 
+    document.getElementById('refresh-btn').disabled = false;
     document.getElementById('city-select').value = city.name;
     document.getElementById('location-name').textContent = city.name;
 
@@ -203,6 +204,7 @@ const cityForm = document.getElementById('city-form');
 const cityInput = document.getElementById('city-input');
 const cityError = document.getElementById('city-error');
 const citySelect = document.getElementById('city-select');
+const refreshBtn = document.getElementById('refresh-btn');
 
 cityForm.addEventListener('submit', function (event) {
     event.preventDefault();
@@ -238,6 +240,12 @@ citySelect.addEventListener('change', function () {
 
     if (city) {
         showCity(city);
+    }
+});
+
+refreshBtn.addEventListener('click', function () {
+    if (selectedCity) {
+        loadWeather(selectedCity.latitude, selectedCity.longitude);
     }
 });
 
