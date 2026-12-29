@@ -25,7 +25,7 @@ async function getWeather(latitude, longitude) {
     const response = await fetch(url);
 
     if (!response.ok) {
-        throw new Error('Не удалось получить прогноз погоды');
+        throw new Error('не удалось получить прогноз погоды');
     }
 
     const data = await response.json();
@@ -97,7 +97,10 @@ function renderWeather(data) {
     }
 }
 
+let latestRequest = 0;
+
 async function loadWeather(latitude, longitude) {
+    const requestId = ++latestRequest;
     const status = document.getElementById('status');
     const forecast = document.getElementById('forecast');
 
@@ -108,9 +111,13 @@ async function loadWeather(latitude, longitude) {
     try {
         const data = await getWeather(latitude, longitude);
 
+        if (requestId !== latestRequest) return;
+
         renderWeather(data);
         status.textContent = '';
     } catch (error) {
+        if (requestId !== latestRequest) return;
+
         status.textContent = 'Не удалось загрузить прогноз погоды';
         status.classList.add('error');
     }
@@ -195,6 +202,7 @@ function fillCityList() {
 const cityForm = document.getElementById('city-form');
 const cityInput = document.getElementById('city-input');
 const cityError = document.getElementById('city-error');
+const citySelect = document.getElementById('city-select');
 
 cityForm.addEventListener('submit', function (event) {
     event.preventDefault();
@@ -223,6 +231,14 @@ cityForm.addEventListener('submit', function (event) {
 
 cityInput.addEventListener('input', function () {
     cityError.textContent = '';
+});
+
+citySelect.addEventListener('change', function () {
+    const city = cities.find(item => item.name === citySelect.value);
+
+    if (city) {
+        showCity(city);
+    }
 });
 
 fillCityList();
