@@ -126,31 +126,35 @@ async function loadWeather(latitude, longitude) {
 let cities = [];
 let selectedCity = null;
 
+function renderCitySelect() {
+    citySelect.replaceChildren();
+
+    for (const city of cities) {
+        const option = document.createElement('option');
+
+        option.value = city.name;
+        option.textContent = city.name;
+
+        citySelect.append(option);
+    }
+}
+
 function addCity(city) {
     cities.push(city);
 
-    const citySelect = document.getElementById('city-select');
-    const option = document.createElement('option');
-
-    if (cities.length === 1) {
-        citySelect.replaceChildren();
-    }
-
-    option.value = city.name;
-    option.textContent = city.name;
-
-    citySelect.append(option);
-
+    renderCitySelect();
     showCity(city);
 }
 
 function showCity(city) {
     selectedCity = city;
 
-    document.getElementById('refresh-btn').disabled = false;
-    document.getElementById('city-select').value = city.name;
+    refreshBtn.disabled = false;
+    citySelect.value = city.name;
+
     document.getElementById('location-name').textContent = city.name;
 
+    saveCities();
     loadWeather(city.latitude, city.longitude);
 }
 
@@ -172,7 +176,7 @@ function getLocation() {
                 longitude: position.coords.longitude
             };
 
-            document.getElementById('city-form').hidden = false;
+            cityForm.hidden = false;
 
             addCity(currentLocation);
         },
@@ -186,7 +190,7 @@ function showLocationError() {
     status.textContent = 'Геолокация недоступна. Добавьте город вручную.';
     status.classList.add('error');
 
-    document.getElementById('city-form').hidden = false;
+    cityForm.hidden = false;
 }
 
 function fillCityList() {
@@ -197,6 +201,43 @@ function fillCityList() {
         option.value = city.name;
 
         cityList.append(option);
+    }
+}
+
+function saveCities() {
+    const data = {
+        cities: cities,
+        selectedCity: selectedCity.name
+    };
+
+    try {
+        localStorage.setItem('weatherData', JSON.stringify(data));
+    } catch (error) {
+        // Приложение продолжает работать, если хранилище недоступно.
+    }
+}
+
+function restoreCities() {
+    try {
+        const data = JSON.parse(localStorage.getItem('weatherData'));
+
+        if (!data || !Array.isArray(data.cities) || data.cities.length === 0) {
+            return false;
+        }
+
+        cities = data.cities;
+
+        renderCitySelect();
+        cityForm.hidden = false;
+
+        const city = cities.find(item => item.name === data.selectedCity)
+            || cities[0];
+
+        showCity(city);
+
+        return true;
+    } catch (error) {
+        return false;
     }
 }
 
@@ -250,4 +291,7 @@ refreshBtn.addEventListener('click', function () {
 });
 
 fillCityList();
-getLocation();
+
+if (!restoreCities()) {
+    getLocation();
+}
